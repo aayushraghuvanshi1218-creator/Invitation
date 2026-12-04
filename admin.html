@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard 🔐</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:22px 14px;min-height:100vh;background:linear-gradient(145deg,#ffe1eb,#fff4e8);font-family:Arial,sans-serif;color:#713d52}
+.card{max-width:520px;margin:35px auto;background:white;padding:25px 20px;border-radius:24px;box-shadow:0 15px 40px #a0557029}
+h1,h2{color:#c34f7a;text-align:center}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #edc9d7;border-radius:12px;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:25px;background:#e75480;color:white;font-size:16px;font-weight:bold;margin-top:10px}
+.response{padding:15px;margin:14px 0;border:1px solid #f2c4d4;border-radius:15px;background:#fffafd;line-height:1.7;overflow-wrap:anywhere}
+.muted{text-align:center;color:#8b6878}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💗 Admin Dashboard</h1>
+<div id="login">
+<p class="muted">Login to view invitation responses</p>
+<input type="email" id="email" placeholder="Admin Email">
+<input type="password" id="password" placeholder="Admin Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage" class="muted"></p>
+</div>
+<div id="dashboard" style="display:none">
+<h2>Responses ❤️</h2>
+<button onclick="loadResponses()">Refresh Responses</button>
+<div id="responses">Loading...</div>
+<button onclick="logout()">Logout</button>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCrPuyr0BIb2ve2P00N2uZpp1AWRn7D-iw",
+  authDomain: "invitation-179cc.firebaseapp.com",
+  projectId: "invitation-179cc",
+  storageBucket: "invitation-179cc.firebasestorage.app",
+  messagingSenderId: "1013615094523",
+  appId: "1:1013615094523:web:88a1780b32900a9aa7de5e",
+  measurementId: "G-253HBWBC2L"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+auth.onAuthStateChanged(user => {
+  document.getElementById("login").style.display = user ? "none" : "block";
+  document.getElementById("dashboard").style.display = user ? "block" : "none";
+  if (user) loadResponses();
+});
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("loginMessage");
+  msg.textContent = "Logging in...";
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    msg.textContent = "";
+  } catch (error) {
+    msg.textContent = "Login failed: " + error.message;
+  }
+}
+
+async function loadResponses() {
+  const area = document.getElementById("responses");
+  area.textContent = "Loading responses...";
+  try {
+    const snapshot = await db.collection("responses")
+      .orderBy("createdAt", "desc").get();
+    area.innerHTML = "";
+    if (snapshot.empty) {
+      area.textContent = "No responses yet 💗";
+      return;
+    }
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const card = document.createElement("div");
+      card.className = "response";
+      const dateText = data.date || "Not provided";
+      const timeText = data.time || "Not provided";
+      const answerText = data.answer || "";
+      const drinkText = data.drink || "";
+      card.textContent =
+        "Answer: " + answerText + "\nDrink: " + drinkText +
+        "\nDate: " + dateText + "\nTime: " + timeText;
+      area.appendChild(card);
+    });
+  } catch (error) {
+    area.textContent = "Could not load responses: " + error.message;
+  }
+}
+
+function logout() {
+  auth.signOut();
+}
+</script>
+</body>
+</html>
