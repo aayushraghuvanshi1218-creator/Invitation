@@ -4,59 +4,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Date? 💗</title>
+<title>A Special Invitation ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px 16px;display:grid;place-items:center;font-family:Arial,sans-serif;color:#713d52;background:linear-gradient(145deg,#ffe1eb,#fff4e8,#fce7f1)}
-.card{width:100%;max-width:430px;padding:30px 22px;text-align:center;border-radius:28px;background:white;box-shadow:0 18px 55px #a0557029}
-.heart{font-size:34px}
-h1{color:#c34f7a;font-size:32px}
-h2{color:#82445e;font-size:21px}
-p{line-height:1.6;color:#8b6878}
-.choices{display:flex;gap:12px;margin:18px 0}
-button{border:none;border-radius:30px;padding:14px 18px;font-size:16px;font-weight:bold;cursor:pointer}
-.drink{flex:1;background:#fff0f5;color:#a3456b;border:1px solid #f6cbd9}
-.drink.selected{background:#e95f8c;color:white}
-.field{display:block;text-align:left;margin:16px 0 6px;font-weight:bold;color:#82445e}
-input{width:100%;padding:14px;border:1px solid #edc9d7;border-radius:14px;font-size:16px;background:#fffafd}
-#invite{display:none;margin-top:20px;padding-top:8px;border-top:1px solid #f7dce5}
-.answers{display:grid;gap:10px;margin-top:18px}
-.yes{background:#e75480;color:white;width:100%}
-.yes.alt{background:#fff0f5;color:#bd416c;border:1px solid #f2c4d4}
-#result{color:#c34f7a;font-size:18px;font-weight:bold;margin-top:18px;white-space:pre-line}
-.small{font-size:12px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe0ec, #ffc1d6);
+  font-family: Arial, sans-serif;
+  color: #7b2948;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 22px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px #d66b9140;
+}
+
+h1 {
+  color: #e75480;
+}
+
+p {
+  line-height: 1.6;
+}
+
+button {
+  border: none;
+  padding: 13px 22px;
+  margin: 7px;
+  border-radius: 25px;
+  background: #ff79a8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e75480;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 9px 0;
+  border: 1px solid #ffc1d6;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.selected {
+  background: #b83265;
+}
+
+#invitation {
+  display: none;
+}
+
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.google {
+  background: #4285f4;
+}
+
+.small {
+  font-size: 13px;
+  color: #987080;
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
-<div class="heart">💗</div>
-<h1>Hey, You!</h1>
-<p>I have a tiny question… and maybe a little invitation. 🥹</p>
-<h2>Tea or Coffee?</h2>
-<p>Pick the drink for our little date.</p>
-<div class="choices">
-<button class="drink" id="tea" onclick="chooseDrink('Tea 🍵')">Tea 🍵</button>
-<button class="drink" id="coffee" onclick="chooseDrink('Coffee ☕')">Coffee ☕</button>
-</div>
-<p id="drinkMessage"></p>
-<div id="invite">
-<h2>Would you go on a date with me? ❤️</h2>
-<p>Just you, me, and a cup of our favourite drink.</p>
-<label class="field" for="date">Which date works for you? 📅</label>
-<input type="date" id="date">
-<label class="field" for="time">And what time would you prefer? ⏰</label>
-<input type="time" id="time">
-<div class="answers">
-<button class="yes" onclick="respond('Yes! ❤️')">Yes ❤️</button>
-<button class="yes alt" onclick="respond('Absolutely yes! 😁💗')">Absolutely Yes 😁</button>
-</div>
-</div>
-<div id="result"></div>
-<p class="small">No pressure at all — your honest answer is always okay. 💕</p>
+
+  <div id="login">
+    <h1>❤️ A Little Invitation ❤️</h1>
+    <p>Before opening this special invitation, please continue with your Google account.</p>
+
+    <button class="google" onclick="googleLogin()">
+      Continue with Google
+    </button>
+
+    <p class="small">
+      Your Google email will be saved with your response.
+    </p>
+    <p id="loginMessage"></p>
+  </div>
+
+  <div id="invitation">
+    <h1>Hey You! ❤️</h1>
+
+    <p>
+      I have a little question for you...
+      <br><br>
+      Would you like to go on a cute Tea or Coffee date with me? ☕
+    </p>
+
+    <h3>Choose your favourite ☕</h3>
+
+    <button id="tea" onclick="chooseDrink('Tea')">🍵 Tea</button>
+    <button id="coffee" onclick="chooseDrink('Coffee')">☕ Coffee</button>
+
+    <h3>Choose a date 📅</h3>
+    <input type="date" id="date">
+
+    <h3>Choose a time ⏰</h3>
+    <input type="time" id="time">
+
+    <br>
+
+    <button onclick="respond('Yes ❤️')">Yes ❤️</button>
+    <button onclick="respond('Absolutely Yes! 💖')">Absolutely Yes! 💖</button>
+
+    <p id="message"></p>
+  </div>
+
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyCrPuyr0BIb2ve2P00N2uZpp1AWRn7D-iw",
@@ -69,33 +153,68 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
 const db = firebase.firestore();
+const provider = new firebase.auth.GoogleAuthProvider();
+
 let favouriteDrink = "";
-let sending = false;
+
+function googleLogin() {
+  document.getElementById("loginMessage").textContent =
+    "Opening Google login...";
+
+  auth.signInWithRedirect(provider).catch(function(error) {
+    document.getElementById("loginMessage").textContent =
+      error.message;
+  });
+}
+
+auth.getRedirectResult().catch(function(error) {
+  document.getElementById("loginMessage").textContent =
+    error.message;
+});
+
+auth.onAuthStateChanged(function(user) {
+  if (user) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("invitation").style.display = "block";
+  } else {
+    document.getElementById("login").style.display = "block";
+    document.getElementById("invitation").style.display = "none";
+  }
+});
 
 function chooseDrink(drink) {
   favouriteDrink = drink;
-  document.getElementById("drinkMessage").textContent = "Lovely choice: " + drink;
-  document.getElementById("tea").classList.toggle("selected", drink.startsWith("Tea"));
-  document.getElementById("coffee").classList.toggle("selected", drink.startsWith("Coffee"));
-  document.getElementById("invite").style.display = "block";
+
+  document.getElementById("tea").classList.remove("selected");
+  document.getElementById("coffee").classList.remove("selected");
+
+  if (drink === "Tea") {
+    document.getElementById("tea").classList.add("selected");
+  } else {
+    document.getElementById("coffee").classList.add("selected");
+  }
 }
 
 async function respond(answer) {
-  const result = document.getElementById("result");
-  if (!favouriteDrink) {
-    result.textContent = "Choose tea or coffee first 💗";
-    return;
-  }
+  const user = auth.currentUser;
   const date = document.getElementById("date").value;
   const time = document.getElementById("time").value;
-  if (!date || !time) {
-    result.textContent = "Please choose a date and time too. 🥹";
+  const message = document.getElementById("message");
+
+  if (!user) {
+    message.textContent = "Please login with Google first.";
     return;
   }
-  if (sending) return;
-  sending = true;
-  result.textContent = "Sending your answer... 💗";
+
+  if (!favouriteDrink || !date || !time) {
+    message.textContent = "Please choose your drink, date and time ❤️";
+    return;
+  }
+
+  message.textContent = "Sending your response...";
 
   try {
     await db.collection("responses").add({
@@ -103,20 +222,16 @@ async function respond(answer) {
       drink: favouriteDrink,
       date: date,
       time: time,
+      email: user.email,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    result.textContent =
-      answer + "\nDrink: " + favouriteDrink +
-      "\nDate: " + new Date(date + "T00:00:00").toLocaleDateString("en-IN") +
-      "\nTime: " + time +
-      "\nYour response has been sent! 💗";
+
+    message.textContent = "Your response has been sent! ❤️";
   } catch (error) {
-    console.error(error);
-    result.textContent = "Sorry, response could not be saved. Please try again.";
-  } finally {
-    sending = false;
+    message.textContent = "Error: " + error.message;
   }
 }
 </script>
+
 </body>
 </html>
