@@ -164,12 +164,17 @@ function googleLogin() {
   document.getElementById("loginMessage").textContent =
     "Opening Google login...";
 
-  auth.signInWithRedirect(provider).catch(function(error) {
-    document.getElementById("loginMessage").textContent =
-      error.message;
-  });
+  auth.signInWithPopup(provider)
+    .then(function(result) {
+      document.getElementById("loginMessage").textContent =
+        "Login successful ❤️";
+    })
+    .catch(function(error) {
+      document.getElementById("loginMessage").textContent =
+        error.message;
+    });
 }
-
+    
 auth.getRedirectResult().catch(function(error) {
   document.getElementById("loginMessage").textContent =
     error.message;
